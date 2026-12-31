@@ -1,0 +1,31 @@
+{
+  "name": "pactfi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PactFi \u2014 Save Together. Grow Together. Decentralized cooperative finance on Stellar/Soroban",
+  "license": "MIT",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @pactfi/web dev",
+    "build": "pnpm -r --filter './packages/*' build && pnpm --filter @pactfi/web build && pnpm --filter @pactfi/docs build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint apps packages --max-warnings 0",
+    "test": "pnpm -r test",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json,css}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,md,json,css}\"",
+    "contracts:test": "bash scripts/test-contracts.sh",
+    "contracts:build": "bash scripts/build-contracts.sh",
+    "setup": "bash scripts/setup.sh"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "prettier": "^3.6.2",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.0"
+  }
+}

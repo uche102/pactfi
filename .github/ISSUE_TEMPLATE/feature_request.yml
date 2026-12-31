@@ -1,0 +1,39 @@
+name: Feature request
+description: Propose a scoped improvement to PactFi
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or user need
+      description: What concrete problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the approach and any on-chain/off-chain boundary implications.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Bullet list of verifiable outcomes and tests.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: ["apps/web", "apps/indexer", "contracts", "packages/sdk", "documentation", "developer experience"]
+    validations:
+      required: true
+  - type: checkboxes
+    id: invariants
+    attributes:
+      label: Protocol safety
+      options:
+        - label: This does not weaken contract custody, payout order, default or refund invariants
+          required: true

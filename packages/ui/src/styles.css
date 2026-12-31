@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand-950: #0a2a22;
+  --color-brand-900: #103e32;
+  --color-brand-800: #195444;
+  --color-brand-700: #236e59;
+  --color-brand-600: #2f8a70;
+  --color-accent: #c6f36a;
+  --color-accent-dark: #a9d94e;
+  --color-canvas: #f7f8f4;
+  --color-ink: #17201c;
+  --color-ink-muted: #54615b;
+  --color-secondary: #e4eee7;
+  --color-line: #d8e3dc;
+
+  --font-sans: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-brand-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-700);
+    outline-offset: 3px;
+  }
+}
+
+@utility container-wide {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container-wide {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Subtle dotted grid used in hero / visual panels */
+@utility grid-dots {
+  background-image: radial-gradient(circle, rgba(16, 62, 50, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}

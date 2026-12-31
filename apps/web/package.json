@@ -1,0 +1,36 @@
+{
+  "name": "@pactfi/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0 --port 3000",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0 --port 3000",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@creit.tech/stellar-wallets-kit": "2.8.0",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@pactfi/sdk": "workspace:*",
+    "@pactfi/types": "workspace:*",
+    "@pactfi/ui": "workspace:*",
+    "@stellar/stellar-sdk": "^17.5.0",
+    "@supabase/supabase-js": "^2.121.0",
+    "lucide-react": "^1.98.0",
+    "motion": "^15.1.0",
+    "next": "16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

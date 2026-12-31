@@ -1,0 +1,16 @@
+[package]
+name = "pactfi-savings-circle"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+pactfi-shared = { path = "../shared" }
+soroban-sdk = "22.0.8"
+
+[dev-dependencies]
+soroban-sdk = { version = "22.0.8", features = ["testutils"] }
