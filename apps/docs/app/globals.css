@@ -1,0 +1,4 @@
+@import '@pactfi/ui/styles.css';
+@import '@fontsource-variable/manrope';
+@source '../../packages/ui/src';
+@source './';

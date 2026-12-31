@@ -1,0 +1,50 @@
+name: Stellar Wave issue
+description: Scoped task prepared for the Drips Stellar Wave Program
+labels: ["Stellar Wave"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Wave workflow:** wait to be assigned before starting, branch from `main`, link your PR
+        with `Closes #<issue>`, and run the checks in CONTRIBUTING.md before opening the PR.
+        Complexity maps to program points (Trivial 100 / Medium 150 / High 200) — points are a
+        scoring unit, not a payment promise.
+  - type: dropdown
+    id: complexity
+    attributes:
+      label: Complexity / Wave points
+      options:
+        - "Trivial (100 points)"
+        - "Medium (150 points)"
+        - "High (200 points)"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why is this work needed? Link relevant docs or files.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Exact files/modules to change and explicit non-goals.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: |
+        - [ ] Concrete, testable outcome 1
+        - [ ] Relevant test / CI command passes locally
+        - [ ] Documentation updated if behaviour or interface changed
+    validations:
+      required: true
+  - type: input
+    id: estimate
+    attributes:
+      label: Expected size / timebox guidance
+      placeholder: "e.g. fits within a single Wave cycle (~1 week)"

@@ -1,0 +1,49 @@
+name: Bug report
+description: Report reproducible incorrect behaviour in PactFi
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug. **Never include private keys, seed phrases, or .env values.**
+        All PactFi work targets Stellar testnet only.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the observed behaviour clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Connect testnet wallet ...
+        2. Navigate to ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options: ["apps/web", "apps/indexer", "apps/docs", "contracts", "packages/sdk", "packages/ui", "packages/types", "docs/CI"]
+    validations:
+      required: true
+  - type: input
+    id: tx
+    attributes:
+      label: Testnet transaction hash (optional)
+      description: Public testnet hash only, never a private key.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "OS, browser, Node/pnpm version, wallet extension and version"

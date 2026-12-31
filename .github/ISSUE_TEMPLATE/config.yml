@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/uche102/pactfi/security/advisories/new
+    about: Please report security issues privately, never in public issues.
+  - name: Drips Stellar Wave Program
+    url: https://docs.drips.network/wave/
+    about: Learn how Wave cycles, complexity tiers and points work.

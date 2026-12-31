@@ -1,0 +1,25 @@
+{
+  "name": "@pactfi/indexer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@pactfi/sdk": "workspace:*",
+    "@pactfi/types": "workspace:*",
+    "@stellar/stellar-sdk": "^17.5.0",
+    "@supabase/supabase-js": "^2.121.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.7",
+    "@types/node": "^22.15.0"
+  }
+}
