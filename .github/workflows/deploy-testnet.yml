@@ -1,0 +1,101 @@
+name: Deploy to Stellar Testnet
+
+# Manual deployment pipeline (testnet ONLY — never mainnet, never real funds).
+# Build-only mode compiles and uploads the WASM artifacts. Deploy mode also
+# uploads the circle WASM, deploys + initializes the factory, and prints the
+# contract IDs to the run summary (add NEXT_PUBLIC_PACTFI_FACTORY_CONTRACT to
+# Vercel afterwards).
+#
+# Deploy mode requires repository secrets (Settings -> Secrets and variables
+# -> Actions), from a Friendbot-funded Stellar testnet account:
+#   STELLAR_DEPLOYER_SECRET  (S... secret key — never commit or share)
+#   STELLAR_DEPLOYER_PUBLIC  (G... public key, used as factory admin)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "build-only compiles WASM; deploy also deploys to testnet"
+        required: true
+        default: build-only
+        type: choice
+        options:
+          - build-only
+          - deploy
+
+permissions:
+  contents: read
+
+env:
+  # Stellar testnet USDC (Soroban token contract). Verify on Stellar Expert
+  # (testnet) before relying on it.
+  TESTNET_USDC_CONTRACT: CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA
+
+jobs:
+  deploy:
+    name: Build & deploy (testnet)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contracts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32v1-none
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: contracts
+      - name: Build WASM artifacts
+        run: cargo build --release --target wasm32v1-none --workspace
+      - name: Upload WASM artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pactfi-wasm
+          path: contracts/target/wasm32v1-none/release/*.wasm
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Require deployer secrets
+        if: inputs.mode == 'deploy'
+        env:
+          STELLAR_DEPLOYER_SECRET: ${{ secrets.STELLAR_DEPLOYER_SECRET }}
+          STELLAR_DEPLOYER_PUBLIC: ${{ secrets.STELLAR_DEPLOYER_PUBLIC }}
+        run: |
+          if [ -z "$STELLAR_DEPLOYER_SECRET" ] || [ -z "$STELLAR_DEPLOYER_PUBLIC" ]; then
+            echo "::error::Missing STELLAR_DEPLOYER_SECRET / STELLAR_DEPLOYER_PUBLIC repository secrets. Add a Friendbot-funded testnet account (Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+
+      - name: Install Stellar CLI
+        if: inputs.mode == 'deploy'
+        run: cargo install --locked stellar-cli
+
+      - name: Upload circle WASM and deploy factory
+        if: inputs.mode == 'deploy'
+        env:
+          STELLAR_DEPLOYER_SECRET: ${{ secrets.STELLAR_DEPLOYER_SECRET }}
+          STELLAR_DEPLOYER_PUBLIC: ${{ secrets.STELLAR_DEPLOYER_PUBLIC }}
+        run: |
+          set -euo pipefail
+          CIRCLE_HASH=$(stellar contract upload --network testnet --source-account "$STELLAR_DEPLOYER_SECRET" --wasm target/wasm32v1-none/release/pactfi_savings_circle.wasm --json | python3 -c "import sys,json;print(json.load(sys.stdin)['hash'])")
+          FACTORY_ID=$(stellar contract deploy --network testnet --source-account "$STELLAR_DEPLOYER_SECRET" --wasm target/wasm32v1-none/release/pactfi_factory.wasm --json | python3 -c "import sys,json;print(json.load(sys.stdin)['contract_id'])")
+          stellar contract invoke --network testnet --source-account "$STELLAR_DEPLOYER_SECRET" --id "$FACTORY_ID" -- initialize --admin "$STELLAR_DEPLOYER_PUBLIC" --circle_wasm_hash "$CIRCLE_HASH"
+          {
+            echo "## PactFi testnet deployment"
+            echo ""
+            echo "- Circle WASM hash: \`$CIRCLE_HASH\`"
+            echo "- Factory contract: \`$FACTORY_ID\`"
+            echo "- USDC contract: \`$TESTNET_USDC_CONTRACT\`"
+            echo "- Admin: \`$STELLAR_DEPLOYER_PUBLIC\`"
+            echo ""
+            echo "Set \`NEXT_PUBLIC_PACTFI_FACTORY_CONTRACT=$FACTORY_ID\` in Vercel and redeploy."
+          } | tee deployment-output.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload deployment output
+        if: inputs.mode == 'deploy'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pactfi-deployment
+          path: contracts/deployment-output.txt
+          retention-days: 30
