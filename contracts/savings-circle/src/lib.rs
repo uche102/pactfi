@@ -2,7 +2,8 @@
 
 use pactfi_shared::{PactFiError, MAX_MEMBERS, MIN_MEMBERS};
 use soroban_sdk::{
-    contract, contractimpl, contracttype, panic_with_error, token, Address, Env, String, Symbol, Vec,
+    contract, contractclient, contractimpl, contracttype, panic_with_error, token, Address, Env,
+    String, Symbol, Vec,
 };
 
 /// Storage keys for instance and persistent entries.
