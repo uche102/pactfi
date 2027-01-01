@@ -86,10 +86,10 @@ The approval bar is practical rather than a checklist: a real, public, well-docu
 
 ### Milestone 5 — Testnet deployment & E2E verification
 
-- [ ] Deploy testnet USDC-aware factory & circle WASM; record contract IDs in `.env.example` / deployment manifest.
+- [x] Deploy testnet USDC-aware factory & circle WASM; record contract IDs in `docs/DEPLOYMENT.md` (factory `CDE3BHHXTCKCOUKNA4WHCAU3A6OFX76DE2V4BXUM35ELHE2HJ4HVI7HB`, deployed + initialized 2027-01-01).
 - [ ] Documented E2E walkthrough with 2–3 test accounts: create → invite → join → contribute → payout → default/refund.
-- [ ] Record real testnet transaction hashes and Soroban Expert / Stellar Lab verification links.
-- [ ] CI: Rust fmt/clippy/test, pnpm lint/typecheck/test/build, secret scan, link check.
+- [x] Record real testnet transaction hashes and Soroban Expert / Stellar Lab verification links (see `docs/DEPLOYMENT.md`).
+- [ ] CI: Rust fmt/clippy/test, pnpm lint/typecheck/test/build, secret scan, link check. (TypeScript suite passes locally; Rust crates compile locally. GitHub Actions execution blocked by account billing lock.)
 
 ### Milestone 6 — Open-source launch & Wave application
 
