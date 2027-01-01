@@ -55,7 +55,7 @@ impl FactoryContract {
         env.storage()
             .instance()
             .set(&DataKey::CircleWasmHash, &circle_wasm_hash);
-        env.storage().instance().set(&DataKey::Circles, &Vec::new(&env));
+        env.storage().instance().set(&DataKey::Circles, &Vec::<Address>::new(&env));
         env.storage().instance().set(&DataKey::Nonce, &0u32);
         env.storage().instance().extend_ttl(100_000, 500_000);
         Ok(())
