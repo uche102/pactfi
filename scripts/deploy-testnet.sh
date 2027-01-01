@@ -17,9 +17,11 @@ bash ../scripts/build-contracts.sh
 WASM="target/wasm32v1-none/release"
 
 echo "Uploading savings-circle WASM..."
-CIRCLE_HASH=$(stellar contract upload --network testnet --source "$STELLAR_DEPLOYER" --wasm "$WASM/pactfi_savings_circle.wasm" --json | python3 -c "import sys,json;print(json.load(sys.stdin)['hash'])")
+CIRCLE_HASH=$(stellar contract upload --network testnet --source "$STELLAR_DEPLOYER" --wasm "$WASM/pactfi_savings_circle.wasm" | grep -Eo '[0-9a-f]{64}' | head -n 1 || true)
+[ -n "$CIRCLE_HASH" ] || { echo "ERROR: could not parse circle WASM hash from stellar output" >&2; exit 1; }
 echo "Uploading factory WASM..."
-FACTORY_ID=$(stellar contract deploy --network testnet --source "$STELLAR_DEPLOYER" --wasm "$WASM/pactfi_factory.wasm" --json | python3 -c "import sys,json;print(json.load(sys.stdin)['contract_id'])")
+FACTORY_ID=$(stellar contract deploy --network testnet --source "$STELLAR_DEPLOYER" --wasm "$WASM/pactfi_factory.wasm" | grep -Eo 'C[A-Z2-7]{55}' | head -n 1 || true)
+[ -n "$FACTORY_ID" ] || { echo "ERROR: could not parse factory contract ID from stellar output" >&2; exit 1; }
 
 echo "Initializing factory $FACTORY_ID..."
 stellar contract invoke --network testnet --source "$STELLAR_DEPLOYER" --id "$FACTORY_ID" -- initialize \
