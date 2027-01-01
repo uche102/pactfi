@@ -399,7 +399,7 @@ impl SavingsCircleTrait for SavingsCircleContract {
             state.pool -= net;
             write_state(&env, &state);
             env.events()
-                .publish((Symbol::new(&env, "refund"), member), net);
+                .publish((Symbol::new(&env, "refund"), member.clone()), net);
         }
         record.refund_claimed = true;
         write_member(&env, &member, &record);
