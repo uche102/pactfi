@@ -10,8 +10,8 @@ doctest = false
 
 [dependencies]
 pactfi-shared = { path = "../shared" }
-pactfi-savings-circle = { path = "../savings-circle" }
 soroban-sdk = "22.0.8"
 
 [dev-dependencies]
+pactfi-savings-circle = { path = "../savings-circle" }
 soroban-sdk = { version = "22.0.8", features = ["testutils"] }

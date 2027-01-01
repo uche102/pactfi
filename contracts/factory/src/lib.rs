@@ -1,12 +1,33 @@
 #![no_std]
 
-use pactfi_savings_circle::SavingsCircleClient;
 use pactfi_shared::{PactFiError, MAX_MEMBERS, MIN_MEMBERS};
 use soroban_sdk::{
-    contract, contractimpl, contracttype, panic_with_error, Address, Bytes, BytesN, Env, String,
-    Symbol, Vec,
+    contract, contractclient, contractimpl, contracttype, panic_with_error, Address, Bytes,
+    BytesN, Env, String, Symbol, Vec,
 };
 use soroban_sdk::xdr::ToXdr;
+
+/// Client for the savings-circle contract deployed by this factory.
+///
+/// Declared locally instead of depending on the `pactfi-savings-circle`
+/// crate: the circle crate's exported guest symbols (e.g. `initialize`)
+/// collide with this factory's own exports at WASM link time, which
+/// corrupts the factory's `initialize` export. Only the functions the
+/// factory actually calls are mirrored here.
+#[contractclient(name = "SavingsCircleClient")]
+pub trait SavingsCircleInterface {
+    fn initialize(
+        env: Env,
+        token: Address,
+        organizer: Address,
+        name: String,
+        contribution_amount: i128,
+        cycle_duration_secs: u64,
+        start_time: u64,
+        max_members: u32,
+        grace_period_secs: u64,
+    );
+}
 
 #[contracttype]
 #[derive(Clone, Debug, Eq, PartialEq)]
