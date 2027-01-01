@@ -78,8 +78,10 @@ jobs:
           STELLAR_DEPLOYER_PUBLIC: ${{ secrets.STELLAR_DEPLOYER_PUBLIC }}
         run: |
           set -euo pipefail
-          CIRCLE_HASH=$(stellar contract upload --network testnet --source-account "$STELLAR_DEPLOYER_SECRET" --wasm target/wasm32v1-none/release/pactfi_savings_circle.wasm --json | python3 -c "import sys,json;print(json.load(sys.stdin)['hash'])")
-          FACTORY_ID=$(stellar contract deploy --network testnet --source-account "$STELLAR_DEPLOYER_SECRET" --wasm target/wasm32v1-none/release/pactfi_factory.wasm --json | python3 -c "import sys,json;print(json.load(sys.stdin)['contract_id'])")
+          CIRCLE_HASH=$(stellar contract upload --network testnet --source-account "$STELLAR_DEPLOYER_SECRET" --wasm target/wasm32v1-none/release/pactfi_savings_circle.wasm | grep -Eo '[0-9a-f]{64}' | head -n 1 || true)
+          [ -n "$CIRCLE_HASH" ] || { echo "::error::could not parse circle WASM hash"; exit 1; }
+          FACTORY_ID=$(stellar contract deploy --network testnet --source-account "$STELLAR_DEPLOYER_SECRET" --wasm target/wasm32v1-none/release/pactfi_factory.wasm | grep -Eo 'C[A-Z2-7]{55}' | head -n 1 || true)
+          [ -n "$FACTORY_ID" ] || { echo "::error::could not parse factory contract ID"; exit 1; }
           stellar contract invoke --network testnet --source-account "$STELLAR_DEPLOYER_SECRET" --id "$FACTORY_ID" -- initialize --admin "$STELLAR_DEPLOYER_PUBLIC" --circle_wasm_hash "$CIRCLE_HASH"
           {
             echo "## PactFi testnet deployment"
