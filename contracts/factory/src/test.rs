@@ -2,16 +2,16 @@
 
 extern crate std;
 
-use crate::{FactoryClient, FactoryContract};
+use crate::{FactoryContractClient, FactoryContract};
 use soroban_sdk::{testutils::Address as _, Address, BytesN, Env, String};
 
-fn setup() -> (Env, Address, FactoryClient<'static>) {
+fn setup() -> (Env, Address, FactoryContractClient<'static>) {
     let env = Env::default();
     env.mock_all_auths();
     let admin = Address::generate(&env);
     let hash = BytesN::from_array(&env, &[7u8; 32]);
     let factory = env.register(FactoryContract, ());
-    let client = FactoryClient::new(&env, &factory);
+    let client = FactoryContractClient::new(&env, &factory);
     client.initialize(&admin, &hash);
     (env, admin, client)
 }
@@ -89,7 +89,7 @@ fn deploys_and_registers_circle_when_wasm_is_available() {
     let token = env.register_stellar_asset_contract_v2(admin.clone()).address();
     let hash = env.deployer().upload_contract_wasm(wasm.as_slice());
     let factory = env.register(FactoryContract, ());
-    let client = FactoryClient::new(&env, &factory);
+    let client = FactoryContractClient::new(&env, &factory);
     client.initialize(&admin, &hash);
 
     let organizer = Address::generate(&env);
@@ -104,7 +104,7 @@ fn deploys_and_registers_circle_when_wasm_is_available() {
         &3_600,
     );
     assert_eq!(client.get_circle_count(), 1);
-    assert_eq!(client.get_circles().get(0), Some(circle));
+    assert_eq!(client.get_circles().get(0), Some(circle.clone()));
     let circle_client = pactfi_savings_circle::SavingsCircleClient::new(&env, &circle);
     assert_eq!(circle_client.get_config().contribution_amount, 10_0000000);
     assert_eq!(circle_client.get_state().status, pactfi_savings_circle::CircleStatus::Forming);
